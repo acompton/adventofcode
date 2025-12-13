@@ -40,7 +40,7 @@ pub fn part2(text: []const u8) !u64 {
         var num: u64 = 0;
         for (0..highestSet.len) |i| {
             num *= 10;
-            num += highestSet[highestSet.len-i-1] - '0';
+            num += highestSet[highestSet.len - i - 1] - '0';
         }
 
         sum += num;
@@ -56,8 +56,8 @@ fn shiftIn(slice: []u8, c: u8) void {
 
     var shouldShift = c > slice[0];
     var i: usize = 0;
-    while (!shouldShift and i < slice.len-1) : (i += 1) {
-        shouldShift = slice[i] > slice[i+1];
+    while (!shouldShift and i < slice.len - 1) : (i += 1) {
+        shouldShift = slice[i] > slice[i + 1];
     }
 
     if (shouldShift) {
