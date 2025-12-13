@@ -24,7 +24,7 @@ pub fn main() !void {
     try printResult(&stdout.interface, 1, try _2025.day1.part1(day1Input), try _2025.day1.part2(day1Input));
     try printResult(&stdout.interface, 2, try _2025.day2.part1(day2Input), try _2025.day2.part2(day2Input));
     try printResult(&stdout.interface, 3, try _2025.day3.part1(day3Input), try _2025.day3.part2(day3Input));
-    try printResult(&stdout.interface, 4, try _2025.day4.part1(day4Input), try _2025.day4.part2(day4Input));
+    try printResult(&stdout.interface, 4, try _2025.day4.part1(day4Input), try _2025.day4.part2(alloc, day4Input));
 }
 
 fn printResult(out: *std.io.Writer, day: i32, part1: anytype, part2: anytype) !void {
