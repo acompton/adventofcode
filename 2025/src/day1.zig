@@ -6,8 +6,8 @@ pub fn part1(text: []const u8) !i32 {
 
     var iter = std.mem.splitScalar(u8, text, '\n');
     var elem: ?[]const u8 = iter.first();
-    while (elem != null) {
-        const cur = elem.?;
+
+    while (elem) |cur| : (elem = iter.next()) {
         if (!std.mem.eql(u8, cur, "")) {
             const delta = @rem(try std.fmt.parseInt(i32, cur[1..cur.len], 10), 100);
             if (cur[0] == 'L') {
@@ -26,7 +26,6 @@ pub fn part1(text: []const u8) !i32 {
                 zeroCount += 1;
             }
         }
-        elem = iter.next();
     }
     return zeroCount;
 }
@@ -38,8 +37,7 @@ pub fn part2(text: []const u8) !i32 {
     var iter = std.mem.splitScalar(u8, text, '\n');
     var elem: ?[]const u8 = iter.first();
 
-    while (elem != null) {
-        const cur = elem.?;
+    while (elem) |cur| : (elem = iter.next())  {
         if (!std.mem.eql(u8, cur, "")) {
             const origPos = curPos;
             const distance = try std.fmt.parseInt(i32, cur[1..cur.len], 10);
@@ -65,7 +63,6 @@ pub fn part2(text: []const u8) !i32 {
                 } else if (curPos == 0) {}
             }
         }
-        elem = iter.next();
     }
 
     return zeroCount;
