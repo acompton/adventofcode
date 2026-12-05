@@ -9,13 +9,21 @@ main :: proc() {
 	fmt.println("Advent of Code 2026")
 	fmt.println("-------------------")
 
-	{
-		data := read_input("data/day1.txt")
-		defer delete(data)
-		sdata := string(data)
-		fmt.printf("Day 1.1\t%d\n", day1_part1(sdata))
-		fmt.printf("Day 1.2\t%d\n", day1_part2(sdata))
-	}
+	run_day(1, "data/day1.txt", day1_part1, day1_part2)
+	run_day(2, "data/day2.txt", day2_part1, day2_part2)
+}
+
+run_day :: proc(
+	day: int,
+	fname: string,
+	part1: proc(input: string) -> int,
+	part2: proc(input: string) -> int,
+) {
+	data := read_input(fname)
+	defer delete(data)
+	sdata := string(data)
+	fmt.printf("Day %d.1\t%d\n", day, part1(sdata))
+	fmt.printf("Day %d.2\t%d\n", day, part2(sdata))
 }
 
 read_input :: proc(file: string) -> []byte {

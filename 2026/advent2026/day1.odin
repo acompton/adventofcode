@@ -1,6 +1,5 @@
 package advent2026
 
-import "core:fmt"
 import "core:strconv"
 import "core:strings"
 import "core:testing"
