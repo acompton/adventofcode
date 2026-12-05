@@ -8,7 +8,7 @@ import "core:testing"
 // Advent of Code 2026
 
 // Day 1
-// 
+//
 // Part 1: Find the 3 most common IDs in the input list
 // and return their product by multiplying them together.
 //
@@ -59,19 +59,15 @@ day1 :: proc(input: string, cmp: proc(new: int, old: int) -> bool) -> int {
 }
 
 day1_part1 :: proc(input: string) -> int {
-  cmp :: proc(new: int, old: int) -> bool {
+  return day1(input, proc(new: int, old: int) -> bool {
     return new > old
-  }
-
-  return day1(input, cmp)
+  })
 }
 
 day1_part2 :: proc(input: string) -> int {
-  cmp :: proc(new: int, old: int) -> bool {
+  return day1(input, proc(new: int, old: int) -> bool {
     return new < old
-  }
-
-  return day1(input, cmp)
+  })
 }
 
 heapify :: proc(heap: []Entry, cmp: proc(new, old: int) -> bool) {
