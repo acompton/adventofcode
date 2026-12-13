@@ -11,6 +11,7 @@ main :: proc() {
 
 	run_day(1, "data/day1.txt", day1_part1, day1_part2)
 	run_day(2, "data/day2.txt", day2_part1, day2_part2)
+	run_day(3, "data/day3.txt", day3_part1, day3_part2)
 }
 
 run_day :: proc(
