@@ -1,13 +1,11 @@
 package advent2026
 
-import "core:fmt"
-import "core:log"
 import "core:strings"
 import "core:testing"
 
-seq := "roygbv"
 
 distance :: proc(input: string) -> int {
+	seq := "roygbv"
 	dist := 0
 
 	pos := 0
@@ -34,50 +32,56 @@ distance :: proc(input: string) -> int {
 day2_part1 := distance
 
 day2_part2 :: proc(input: string) -> int {
-	// roygbv
-	search_order := "rvbgyo"
 	route := strings.clone(input)
 	defer delete(route)
 
+	search_order := "rvbgyo"
+	search_cur := 0
+
 	route_bytes := transmute([]u8)route
+	route_idx := 0
+	search_idx := 1
 
-	search := 0
-	search_start := 1
+	outer: for route_idx < len(route_bytes) - 1 && search_cur < len(search_order) {
+		cur := route_bytes[route_idx]
+		target := search_order[search_cur]
 
-	outer: for i := 0; i < len(route_bytes) - 1; i += 1 {
-		if strings.index_byte(seq, route_bytes[i]) == -1 {
-			log.infof("[%d] unrecognized byte '%c', skipping", i, route_bytes[i])
+		// case 1: invalid char -> skip it
+		if strings.index_byte(search_order, cur) == -1 {
+			route_idx += 1
 			continue
 		}
-		if route_bytes[i] == search_order[search] {
-			log.infof("[%d] search match ('%c') skipping", i, route_bytes[i])
+
+		// case 2: current char is the char we are searching for -> keep and continue
+		if cur == target {
+			route_idx += 1
 			continue
 		}
 
-		log.infof("[%d] searching for '%c' from index %d", i, search_order[search], search_start)
-		for j := search_start; j < len(route_bytes); j += 1 {
-			if route_bytes[j] == search_order[search] {
-				log.infof("\t[%d] found '%c' at index %d", i, search_order[search], j)
-				tmp := route_bytes[i]
-				route_bytes[i] = route_bytes[j]
-				route_bytes[j] = tmp
-				search_start = j + 1
+		// case 3: current char is not the char we are looking for -> search forward until we find one and swap it
+		// search_idx is the lowest index that we can possibly find an instance of the search character
+		if route_idx >= search_idx {
+			// we can land in here if the continue statements above advance route_idx past search_idx
+			search_idx = route_idx + 1
+		}
+
+		for ; search_idx < len(route_bytes); search_idx += 1 {
+			// if we found an instance of the search target, swap it
+			if route_bytes[search_idx] == target {
+				route_bytes[search_idx] = cur
+				route_bytes[route_idx] = target
+				route_idx += 1
+
 				continue outer
 			}
 		}
 
-		search += 1
-		search_start = i + 1
-		log.infof(
-			"\t[%d] not found! resuming search from %d for '%c'",
-			i,
-			search_start,
-			search_order[search],
-		)
+		// case 4: we searched forward and found nothing to swap. advance the search target and retry this item
+		search_cur += 1
+		search_idx = route_idx + 1
 	}
 
 	res := string(route_bytes)
-	log.infof("result:\n\tinput: %s (%d)\n\troute: %s (%d)", input, len(input), res, len(res))
 
 	return distance(res)
 }
@@ -93,6 +97,6 @@ day2_part1_test :: proc(t: ^testing.T) {
 @(test)
 day2_part2_test :: proc(t: ^testing.T) {
 	testing.expect_value(t, day2_part2("rybryb"), 32)
-	//testing.expect_value(t, day2_part2("groovyyoyo"), 55)
-	//testing.expect_value(t, day2_part2("roygbvroygbvroygbv"), 103)
+	testing.expect_value(t, day2_part2("groovyyoyo"), 55)
+	testing.expect_value(t, day2_part2("roygbvroygbvroygbv"), 103)
 }
